@@ -145,7 +145,7 @@ export function LinkView({ m }: { m: Model }) {
           )}
           <p className="note">Columns: Customer, Type (New / Expansion / Renewal), Rep, Close date, ACV, Term months; optional Split rep, Split %, SDR, Prepaid, Paid date, Cancelled, Product.</p>
         </Card>
-        <Card title="2. Send commissions to the operating model" note="In the SaaS operating model, open Assumptions and import this file under 'Sales commissions'. It replaces the flat sales bonus with this schedule: commission expense in the P&L, deferred commissions and accrued commissions on the balance sheet.">
+        <Card title="2. Send commissions to the operating model" note="In the SaaS operating model, open Assumptions and import this file under 'Sales commissions'. It replaces the Sales team's flat bonus in the months it covers: commission expense goes to the P&L (account 6020) and the cash follows this payout timing; the unpaid amount, net of deferred commissions, sits in accrued expenses.">
           <div className="toolbar">
             <button className="btn btn-primary" onClick={() => saveAs(new Blob([commissionSchedule(m)], { type: 'text/csv' }), `${slug}_Commission_Schedule.csv`)}>⬇ Commission schedule (CSV)</button>
           </div>
