@@ -447,7 +447,7 @@ export async function buildWorkbook(inp: Inputs, model: Model): Promise<ExcelJS.
   aRow('forf', 'Less: forfeited holds', (X) => `-${sumKey('forfeits', X)}`)
   aRow('expense', 'Commission expense', (X) => `${X}${A('expensed2')}+${X}${A('amA')}+${X}${A('amB')}+${X}${A('reduce')}+${X}${A('wo')}+${X}${A('nr')}+${X}${A('claw')}+${X}${A('forf')}`, { style: 'key', indent: 0 })
   as.section('Deferred commissions (balance sheet asset)')
-  aRow('open', 'Opening balance', (X, m, W) => (m ? `${W}${as.r + 3}` : '0'))
+  aRow('open', 'Opening balance', (_X, m, W) => (m ? `${W}${as.r + 3}` : '0'))
   aRow('capT', 'Add: capitalized', (X) => `${X}${A('capA')}+${X}${A('capB')}`)
   aRow('amT', 'Less: amortization', (X) => `-(${X}${A('amA')}+${X}${A('amB')}+${X}${A('reduce')})`)
   aRow('woT', 'Less: write-offs', (X) => `-${X}${A('wo')}`)
